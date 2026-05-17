@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Erescenta</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* 1. 기본 스타일 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333; 
+            background-color: #ffffff; 
+            overflow-x: hidden;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* 2. 헤더 */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: transparent;
+            border-bottom: none;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        /* 스크롤 되었을 때 스타일 - 밝은 빨강 배경 */
+        header.scrolled {
+            background-color: rgba(255, 71, 87, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.2);
+        }
+
+        .header-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo a {
+            font-size: 1.8rem; font-weight: 800; 
+            letter-spacing: -1px;
+            color: #ffffff; 
+        }
+
+        .nav-menu { display: flex; gap: 40px; }
+        
+        .nav-menu li a {
+            font-weight: 600; 
+            font-size: 1.05rem;
+            color: #ffffff; 
+            opacity: 0.9;
+            transition: opacity 0.3s;
+            position: relative;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active { 
+            color: #ffffff !important; 
+            opacity: 1;
+        }
+
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ffffff;
+            transition: width 0.3s;
+        }
+
+        .nav-menu li a:hover::after, .nav-menu li a.active::after {
+            width: 100%; 
+        }
+
+        /* 3. 상단 배너 */
+        .page-banner {
+            width: 100%;
+            height: 400px; 
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), 
+                        url('assets/images/contact/contact_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;   
+            justify-content: center; 
+        }
+
+        .banner-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+
+        /* 4. 컨택트 메인 섹션 */
+        .contact-section {
+            max-width: 1200px;
+            margin: 60px auto 100px; 
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1.5fr; 
+            }
+        }
+
+        /* 정보 카드 스타일 */
+        .info-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            /* 움직임 애니메이션 제거 */
+            transition: box-shadow 0.3s, border-color 0.3s; 
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.15);
+            border-color: #ff4757;
+        }
+
+        .icon-box {
+            width: 50px; height: 50px;
+            background: #fff0f1; 
+            color: #ff4757;      
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-box.notion { background: #fff0f1; color: #ff4757; }
+        .icon-box.blog { background: #fff0f1; color: #ff4757; }
+
+        .info-text h3 {
+            font-size: 0.95rem; margin-bottom: 3px; color: #999; text-transform: uppercase; letter-spacing: 1px;
+        }
+        
+        .info-text p, .info-text a {
+            color: #444; font-size: 1.05rem; font-weight: 500;
+            word-break: break-all;
+        }
+
+        /* 링크가 있는 요소(GitHub, Blog, Notion)만 호버 효과 적용 */
+        .info-text a:hover {
+            color: #ff4757; 
+            text-decoration: underline;
+        }
+
+        /* 지도 스타일 */
+        .map-wrapper {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: 100%;
+            min-height: 550px;
+            border: 1px solid #f0f0f0;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 5. FOOTER STYLES */
+        .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        footer { 
+            padding: 50px 0; 
+            background: #0f172a; /* Dark Navy */
+            color: #94a3b8; 
+            font-size: 14px; 
+            text-align: center; 
+            width: 100%;
+        }
+
+        .footer-container h3 { 
+            color: #fff; 
+            margin-bottom: 20px; 
+            font-size: 18px; 
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-info {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-info p {
+            margin-bottom: 6px; 
+        }
+
+        .footer-info span {
+            display: inline-block;
+            margin: 0 2px;
+        }
+        
+        .footer-info .sep {
+            color: #475569;
+            margin: 0 10px;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .footer-copy { 
+            margin-top: 25px; 
+            padding-top: 20px; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            color: #64748b; 
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-info span { display: block; margin: 4px 0; }
+            .footer-info .sep { display: none; } 
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo"><a href="index.html">Erescenta</a></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="member.html">Member</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-content">
+            <h1>Contact</h1>
+        </div>
+    </section>
+
+    <main class="contact-section">
+        <div class="contact-grid">
+            
+            <div class="info-wrapper">
+                
+                <div class="info-card">
+                    <div class="icon-box">📞</div>
+                    <div class="info-text">
+                        <h3>Phone</h3>
+                        <p>010-5293-7624</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box">📧</div>
+                    <div class="info-text">
+                        <h3>Email</h3>
+                        <p>gwakdaeyun7@naver.com</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box">🐙</div>
+                    <div class="info-text">
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/gwakdaeyun7-hub" target="_blank">github.com/gwakdaeyun7-hub</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box notion">📓</div>
+                    <div class="info-text">
+                        <h3>Notion Portfolio</h3>
+                        <a href="https://www.notion.so/EveryThink-2e418e99bc2d80ffa523d2e48f623650?source=copy_link" target="_blank">View EveryThink Page</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box blog">N</div> <div class="info-text">
+                        <h3>Naver Blog</h3>
+                        <a href="https://blog.naver.com/skhiancgo" target="_blank">blog.naver.com/skhiancgo</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box">📍</div>
+                    <div class="info-text">
+                        <h3>Lab Location</h3>
+                        <p>경기도 시흥시 산기대학로 237<br>(한국공학대학교)</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3169.176226194218!2d126.73200931530737!3d37.33649597984187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b6f7287964727%3A0x6095909289196b6e!2z7ZWc6rWt6rO17ZWZ64yA7ZWZ6rWQ!5e0!3m2!1sko!2skr!4v1677654321098!5m2!1sko!2skr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="inner">
+            <div class="footer-container">
+                <h3>Erescenta</h3>
+                
+                <div class="footer-info">
+                    <p>
+                        <span>Department of Artificial Intelligence</span>
+                        <span class="sep">|</span>
+                        <span>Tech University of Korea</span>
+                    </p>
+                    
+                    <p>
+                        <span>237 Sangidaehak-ro, Siheung-si, Gyeonggi-do, Korea</span>
+                        <span class="sep">|</span>
+                        <span>Phone: 010-5293-7624</span>
+                    </p>
+                     <p>
+                        <span>Email: gwakdaeyun7@naver.com</span>
+                    </p>
+                </div>
+        
+                <div class="footer-copy">
+                    <p>© 2026 Erescenta. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

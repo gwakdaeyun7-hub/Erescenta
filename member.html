@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member - Erescenta</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* 1. 기본 스타일 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* 2. 헤더 */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: transparent;
+            border-bottom: none;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 71, 87, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.2);
+        }
+
+        .header-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo a {
+            font-size: 1.8rem; font-weight: 800; 
+            letter-spacing: -1px;
+            color: #ffffff; 
+        }
+
+        .nav-menu { display: flex; gap: 40px; }
+        
+        .nav-menu li a {
+            font-weight: 600; 
+            font-size: 1.05rem;
+            color: #ffffff; 
+            opacity: 0.9;
+            transition: opacity 0.3s;
+            position: relative;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active { 
+            color: #ffffff !important; 
+            opacity: 1;
+        }
+
+        .nav-menu li a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: #ffffff; transition: width 0.3s;
+        }
+        .nav-menu li a:hover::after, .nav-menu li a.active::after { width: 100%; }
+
+
+        /* 3. 상단 배너 */
+        .page-banner {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .banner-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+
+        /* 4. 프로필 카드 섹션 */
+        .profile-section {
+            max-width: 1000px;
+            margin: 60px auto 100px; 
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        @media (min-width: 768px) {
+            .profile-card {
+                flex-direction: row;
+                min-height: 550px;
+            }
+        }
+
+        .profile-img-box {
+            flex: 1;
+            background-color: #f0f2f5;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .profile-info {
+            flex: 1.5;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .role-badge {
+            display: inline-block;
+            background: #eef7ff;
+            color: #4facfe;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .profile-univ {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* EveryThink 섹션 스타일 */
+        .project-highlight-premium {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-highlight-premium::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .project-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffd700;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .project-highlight-premium h5 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .project-highlight-premium p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 20px 0;
+        }
+
+        /* [수정됨] 전문분야 텍스트 스타일: 카드 스타일 제거, 단순 텍스트화 */
+        .skills-text {
+            color: #444;
+            font-size: 1.05rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .awards-list h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .awards-list ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .awards-list ul li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* 5. FOOTER STYLES */
+        .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        footer { 
+            padding: 50px 0; 
+            background: #0f172a;
+            color: #94a3b8; 
+            font-size: 14px; 
+            text-align: center; 
+            width: 100%;
+        }
+
+        .footer-container h3 { 
+            color: #fff; 
+            margin-bottom: 20px; 
+            font-size: 18px; 
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-info {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-info p {
+            margin-bottom: 6px; 
+        }
+
+        .footer-info span {
+            display: inline-block;
+            margin: 0 2px;
+        }
+        
+        .footer-info .sep {
+            color: #475569;
+            margin: 0 10px;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .footer-copy { 
+            margin-top: 25px; 
+            padding-top: 20px; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            color: #64748b; 
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-info span { display: block; margin: 4px 0; }
+            .footer-info .sep { display: none; } 
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo"><a href="index.html">Erescenta</a></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="member.html" class="active">Member</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-content">
+            <h1>Member</h1>
+        </div>
+    </section>
+
+    <main class="profile-section">
+        <div class="profile-card">
+            <div class="profile-img-box"></div>
+
+            <div class="profile-info">
+                <span class="role-badge">CEO & Founder</span>
+                <h2 class="profile-name">Gwak Daeyun</h2>
+                
+                <p class="profile-univ">한국공학대학교 데이터사이언스경영학사 · 인공지능공학사</p>
+
+                <div class="project-highlight-premium">
+                    <span class="project-badge">Signature Project</span>
+                    <h5>🚀 AILON</h5>
+                    <p>최신 AI 뉴스와 다학문 지식을 결합한 융합 인사이트 플랫폼</p>
+                </div>
+
+                <div class="divider"></div>
+                
+                <h4 style="margin-bottom:15px; font-weight:700;">Areas of Expertise</h4>
+                
+                <p class="skills-text">
+                    선형대수, 이산수학, 알고리즘, 생성형 AI, 데이터사이언스
+                </p>
+
+                <div class="divider"></div>
+                <div class="awards-list">
+                    <h4>Honors & Awards</h4>
+                    <ul>
+                        <li><strong>2022 전국 유소년 체스 선수권 대회</strong> U20 3위</li>
+                        <li><strong>제10회 MSO 스포츠 코리아 대회</strong> 중고부 금상</li>
+                        <li><strong>2014 전국 유소년 체스 선수권 대회</strong> U12 3위</li>
+                        <li><strong>제9회 MSO 스포츠 코리아 대회</strong> 6학년부 금상</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="inner">
+            <div class="footer-container">
+                <h3>Erescenta</h3>
+                
+                <div class="footer-info">
+                    <p>
+                        <span>Department of Artificial Intelligence</span>
+                        <span class="sep">|</span>
+                        <span>Tech University of Korea</span>
+                    </p>
+                    
+                    <p>
+                        <span>237 Sangidaehak-ro, Siheung-si, Gyeonggi-do, Korea</span>
+                        <span class="sep">|</span>
+                        <span>Phone: 010-5293-7624</span>
+                    </p>
+                     <p>
+                        <span>Email: gwakdaeyun7@naver.com</span>
+                    </p>
+                </div>
+        
+                <div class="footer-copy">
+                    <p>© 2026 Erescenta. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

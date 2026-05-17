@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Erescenta</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. Global & Shared Styles
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: transparent;
+            border-bottom: none;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 71, 87, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.2);
+        }
+
+        .header-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo a {
+            font-size: 1.8rem; font-weight: 800; 
+            letter-spacing: -1px;
+            color: #ffffff; 
+        }
+
+        .nav-menu { display: flex; gap: 40px; }
+        
+        .nav-menu li a {
+            font-weight: 600; 
+            font-size: 1.05rem;
+            color: #ffffff; 
+            opacity: 0.9;
+            transition: opacity 0.3s;
+            position: relative;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active { 
+            color: #ffffff !important; 
+            opacity: 1;
+        }
+
+        .nav-menu li a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: #ffffff; transition: width 0.3s;
+        }
+        .nav-menu li a:hover::after, .nav-menu li a.active::after { width: 100%; }
+
+        /* --- Page Banner --- */
+        .page-banner {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .banner-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+
+        /* --- Footer --- */
+        .footer-wrap { background: #0f172a; padding: 50px 0; color: #94a3b8; font-size: 14px; text-align: center; }
+        .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .footer-container h3 { 
+            color: #fff; margin-bottom: 20px; 
+            font-size: 18px; font-weight: 700; letter-spacing: 0.05em;
+        }
+
+        .footer-info { line-height: 1.8; margin-bottom: 20px; }
+        .footer-info p { margin-bottom: 6px; }
+        .footer-info span { display: inline-block; margin: 0 2px; }
+        .footer-info .sep { color: #475569; margin: 0 10px; font-size: 12px; vertical-align: middle; }
+
+        .footer-copy { 
+            margin-top: 25px; padding-top: 20px; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            color: #64748b; font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-info span { display: block; margin: 4px 0; }
+            .footer-info .sep { display: none; } 
+        }
+
+
+        /* =========================================
+           2. Projects Page Layout
+           ========================================= */
+        
+        /* 섹션 공통 */
+        .project-section-wrapper {
+            width: 100%;
+            padding: 80px 0;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #222;
+            margin-bottom: 40px;
+            padding-left: 15px;
+            border-left: 5px solid #ff4757;
+        }
+
+        /* ----------------------------------------------------
+           Ongoing Section (가로형 카드)
+           ---------------------------------------------------- */
+        .ongoing-wrapper {
+            background-color: #f4f7f6; /* 기본 배경색 */
+        }
+
+        /* 가로형 카드 스타일 */
+        .project-card-horizontal {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+            
+            display: flex; /* 가로 배치 핵심 */
+            flex-direction: row; 
+            max-width: 1000px; /* 너무 길어지지 않게 제한 */
+            margin: 0 auto; /* 중앙 정렬 */
+            height: 350px; /* 높이 고정 (이미지 비율 유지 위해) */
+            
+            /* cursor: pointer;  <-- 링크 제거로 인해 삭제함 */
+            
+            /* [수정됨] 카드 간 간격을 위해 margin-bottom 추가 */
+            margin-bottom: 40px; 
+        }
+
+        /* 마지막 카드의 마진 제거 (선택사항) */
+        .project-card-horizontal:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-card-horizontal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        /* 왼쪽 이미지 영역 (45%) */
+        .horizontal-img {
+            flex: 0 0 45%; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .horizontal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card-horizontal:hover .horizontal-img img {
+            transform: scale(1.05);
+        }
+
+        /* 오른쪽 텍스트 영역 (나머지) */
+        .horizontal-body {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* 수직 중앙 정렬 */
+        }
+
+        /* 모바일 반응형: 화면 작아지면 다시 세로로 */
+        @media (max-width: 768px) {
+            .project-card-horizontal {
+                flex-direction: column;
+                height: auto;
+            }
+            .horizontal-img {
+                height: 250px;
+                flex: none;
+                width: 100%;
+            }
+            .horizontal-body {
+                padding: 30px;
+            }
+        }
+
+
+        /* ----------------------------------------------------
+           Finished Section (세로형 카드 + 흰색 배경 구분)
+           ---------------------------------------------------- */
+        .finished-wrapper {
+            background-color: #ffffff; /* 흰색 배경으로 구분 */
+            border-top: 1px solid #e1e4e8; /* 얇은 구분선 추가 */
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 380px));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* 세로형 빈 카드 스타일 */
+        .project-card-vertical {
+            background: white; 
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03); 
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            background-color: #fafafa;
+        }
+        
+        .project-card-vertical:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background-color: #fff;
+            border-color: #ff4757;
+        }
+
+        .vertical-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* 공통 텍스트 스타일 */
+        .project-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .project-date {
+            font-size: 0.95rem;
+            color: #888;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .feature-box {
+            margin-top: auto;
+        }
+
+        .feature-list-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .feature-list li::before {
+            content: '•';
+            color: #ff4757;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo"><a href="index.html">Erescenta</a></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="member.html">Member</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-content">
+            <h1>Our Projects</h1>
+        </div>
+    </section>
+
+    <main>
+        
+        <section class="project-section-wrapper ongoing-wrapper">
+            <div class="section-inner">
+                <h2 class="section-title">Ongoing Projects</h2>
+                
+                <div class="project-card-horizontal">
+                    <div class="horizontal-img">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop" alt="EveryThink AI">
+                    </div>
+
+                    <div class="horizontal-body">
+                        <h3 class="project-name">EveryThink</h3>
+                        <span class="project-date">2026.01.01 ~ 2026.02.28</span>
+                        
+                        <div class="feature-box">
+                            <h4 class="feature-list-title">주요 기능</h4>
+                            <ul class="feature-list">
+                                <li>생성형 AI 기반 논리적 사고력 훈련 시스템</li>
+                                <li>사용자 수준별 맞춤형 질문 생성 알고리즘</li>
+                                <li>사고 과정 시각화 및 실시간 피드백 제공</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-horizontal">
+                    <div class="horizontal-img">
+                        <img src="assets/images/projects/alion_logo(1024).png" alt="AILON AI">
+                    </div>
+
+                    <div class="horizontal-body">
+                        <h3 class="project-name">AILON</h3>
+                        <span class="project-date">2026.02.03 ~ 2026.02.28</span>
+
+                        <div class="feature-box">
+                            <h4 class="feature-list-title">주요 기능</h4>
+                            <ul class="feature-list">
+                                <li>최신 AI 뉴스 제공</li>
+                                <li>다양한 학문 지식 제공</li>
+                                <li>AI 문제를 해결할 수 있는 다학문간 융합 아이디어 제공</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card-horizontal">
+                    <div class="horizontal-img">
+                        <img src="assets/images/projects/algo_logo.png" alt="Algorithm Addict">
+                    </div>
+
+                    <div class="horizontal-body">
+                        <h3 class="project-name">Algorithm Addict</h3>
+                        <span class="project-date">2026.04.30 ~</span>
+
+                        <div class="feature-box">
+                            <h4 class="feature-list-title">주요 기능</h4>
+                            <ul class="feature-list">
+                                <li>이산수학과 알고리즘 개념 학습 퀴즈 제공</li>
+                                <li>객관식 및 단답형 문제 풀이 시스템</li>
+                                <li>힌트 및 상세 해설을 통한 반복 학습 지원</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="project-section-wrapper finished-wrapper">
+            <div class="section-inner">
+                <h2 class="section-title">Finished Projects</h2>
+                
+                <div class="projects-grid">
+                    
+                    <div class="project-card-vertical">
+                        <div class="vertical-body">
+                            <h3 class="project-name">Project Name</h3>
+                            <span class="project-date">YYYY.MM ~ YYYY.MM</span>
+                            
+                            <div class="feature-box">
+                                <h4 class="feature-list-title">주요 기능</h4>
+                                <ul class="feature-list">
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-vertical">
+                        <div class="vertical-body">
+                            <h3 class="project-name">Project Name</h3>
+                            <span class="project-date">YYYY.MM ~ YYYY.MM</span>
+                            
+                            <div class="feature-box">
+                                <h4 class="feature-list-title">주요 기능</h4>
+                                <ul class="feature-list">
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                    <li>주요 기능 설명이 들어갈 자리입니다.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-wrap">
+        <div class="inner">
+            <div class="footer-container">
+                <h3>Erescenta</h3>
+                
+                <div class="footer-info">
+                    <p>
+                        <span>Department of Artificial Intelligence</span>
+                        <span class="sep">|</span>
+                        <span>Tech University of Korea</span>
+                    </p>
+                    
+                    <p>
+                        <span>237 Sangidaehak-ro, Siheung-si, Gyeonggi-do, Korea</span>
+                        <span class="sep">|</span>
+                        <span>Phone: 010-5293-7624</span>
+                    </p>
+                     <p>
+                        <span>Email: gwakdaeyun7@naver.com</span>
+                    </p>
+                </div>
+        
+                <div class="footer-copy">
+                    <p>© 2026 Erescenta. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
